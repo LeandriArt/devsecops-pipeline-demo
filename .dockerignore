@@ -1,0 +1,7 @@
+node_modules
+coverage
+.git
+.github
+work
+outputs
+npm-debug.log
