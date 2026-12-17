@@ -27,13 +27,13 @@ flowchart LR
 
 ### Ejecución fallida: despliegue bloqueado
 
-La ejecución fallida demuestra la puerta de calidad: al bajar deliberadamente la cobertura por debajo del 70 %, el job **Quality** falla y **Deploy** queda omitido/bloqueado por `needs`.
+La [ejecución fallida #2](https://github.com/LeandriArt/devsecops-pipeline-demo/actions/runs/50125892397) demuestra la puerta de seguridad: Trivy detectó vulnerabilidades HIGH corregibles en `node-tar`, incluido en la imagen oficial de Node. **Security** falló y **Deploy** quedó omitido/bloqueado por `needs`, aunque **Tests** y **Quality** pasaron.
 
 ![Ejecución fallida que bloquea el despliegue](docs/evidence/failed-run.png)
 
 ### Ejecución exitosa
 
-Después de restaurar las pruebas, **Tests**, **Security** y **Quality** pasan; entonces **Deploy** se ejecuta.
+Después de sustituir la imagen de ejecución por Distroless para reducir la superficie de ataque, la [ejecución exitosa #3](https://github.com/LeandriArt/devsecops-pipeline-demo/actions/runs/50126309172) muestra **Tests**, **Security** y **Quality** aprobados; entonces **Deploy** se ejecuta.
 
 ![Ejecución exitosa del pipeline](docs/evidence/successful-run.png)
 
@@ -53,12 +53,12 @@ DevSecOps convierte la seguridad en una responsabilidad continua del equipo y no
 
 La calidad también funciona como un control de seguridad. ESLint detecta errores y patrones problemáticos de forma temprana, y la cobertura mínima obliga a mantener una red de pruebas suficiente para cambiar el código con confianza. El 70 % no garantiza ausencia de defectos, pero establece una base medible. Debe complementarse con pruebas relevantes, revisión humana, gestión de secretos y actualización frecuente de dependencias.
 
-El elemento central del diseño es la puerta de despliegue. La declaración `needs: [tests, security, quality]` expresa una política técnica verificable: ningún cambio llega a producción si falla una de las tres dimensiones. Esto evita que la presión por entregar convierta un hallazgo en una excepción silenciosa. Además, una ejecución fallida deja evidencia trazable de qué control bloqueó la promoción.
+El elemento central del diseño es la puerta de despliegue. La declaración `needs: [tests, security, quality]` expresa una política técnica verificable: ningún cambio llega a producción si falla una de las tres dimensiones. Esto evita que la presión por entregar convierta un hallazgo en una excepción silenciosa. Además, una ejecución fallida deja evidencia trazable de qué control bloqueó la promoción. Así, cada control deja de ser un obstáculo externo y se convierte en una guía para entregar valor con menor riesgo.
 
 También hay límites. Los escáneres pueden producir falsos positivos o no detectar vulnerabilidades nuevas; por eso los umbrales deben revisarse, las excepciones deben caducar y los resultados deben tener responsables. DevSecOps no consiste en añadir herramientas aisladas, sino en crear retroalimentación rápida, automatizada y comprensible. Cuando el pipeline ofrece señales claras y repetibles, seguridad, desarrollo y operaciones pueden compartir criterios de aceptación, responder antes y mejorar el sistema de manera continua.
 
 ## Enlaces de entrega
 
-- Repositorio: _se completa al publicar_.
-- Ejecución exitosa de Actions: _se completa al publicar_.
-- Ejecución fallida de Actions: _se completa al publicar_.
+- Repositorio: https://github.com/LeandriArt/devsecops-pipeline-demo
+- Ejecución exitosa de Actions: https://github.com/LeandriArt/devsecops-pipeline-demo/actions/runs/50126309172
+- Ejecución fallida de Actions: https://github.com/LeandriArt/devsecops-pipeline-demo/actions/runs/50125892397
